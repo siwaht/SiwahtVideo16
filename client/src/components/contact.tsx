@@ -33,7 +33,7 @@ export default function Contact() {
 
   const submitMutation = useMutation({
     mutationFn: async (data: InsertContactSubmission) => {
-      const webhookUrl = "https://hook.eu2.make.com/qqepxkbio61x8m3aw9pni6rlfj904itq";
+      const webhookUrl = "https://hook.eu2.make.com/flocvueggvta2ryl0eyjdvudwvv06dxj";
 
       const webhookData = {
         fullName: data.fullName,
