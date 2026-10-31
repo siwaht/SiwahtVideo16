@@ -154,10 +154,11 @@ export function VideoPlayer({
     const video = videoRef.current;
     if (!video) return;
 
-    if (isPlaying) {
-      video.pause();
+    if (video.paused) {
+      // play() rejects when the browser blocks playback; keep UI state consistent
+      video.play().catch(() => setIsPlaying(false));
     } else {
-      video.play();
+      video.pause();
     }
   };
 
@@ -172,28 +173,35 @@ export function VideoPlayer({
     const video = videoRef.current;
     if (!video) return;
 
-    video.volume = value[0];
+    const next = Math.min(1, Math.max(0, value[0]));
+    video.volume = next;
+    // Moving the volume bar should unmute, as in native players
+    video.muted = next === 0;
   };
 
   const handleSeek = (value: number[]) => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !Number.isFinite(video.duration)) return;
 
-    video.currentTime = value[0];
+    video.currentTime = Math.min(video.duration, Math.max(0, value[0]));
   };
 
   const toggleFullscreen = () => {
-    const video = videoRef.current;
+    const video = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
     if (!video) return;
 
-    if (!document.fullscreenElement) {
-      video.requestFullscreen();
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else if (video.requestFullscreen) {
+      video.requestFullscreen().catch(() => {});
     } else {
-      document.exitFullscreen();
+      // iOS Safari only supports fullscreen on the video element itself
+      video.webkitEnterFullscreen?.();
     }
   };
 
   const formatTime = (time: number) => {
+    if (!Number.isFinite(time) || time < 0) return "0:00";
     const minutes = Math.floor(time / 60);
     const seconds = Math.floor(time % 60);
     return `${minutes}:${seconds.toString().padStart(2, "0")}`;
@@ -205,7 +213,8 @@ export function VideoPlayer({
       clearTimeout(controlsTimeoutRef.current);
     }
     controlsTimeoutRef.current = setTimeout(() => {
-      if (isPlaying) {
+      // Read live state; the isPlaying captured here may be stale after 3s
+      if (videoRef.current && !videoRef.current.paused) {
         setShowControls(false);
       }
     }, 3000);
@@ -329,11 +338,11 @@ export function VideoPlayer({
                  onClick={(e) => {
                    const rect = e.currentTarget.getBoundingClientRect();
                    const percent = (e.clientX - rect.left) / rect.width;
-                   handleSeek([percent * (duration || 100)]);
+                   handleSeek([percent * duration]);
                  }}>
               <div 
                 className="bg-white rounded-full h-1 transition-all duration-150"
-                style={{ width: `${(currentTime / (duration || 100)) * 100}%` }}
+                style={{ width: `${duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0}%` }}
               />
             </div>
           </div>
@@ -379,7 +388,7 @@ export function VideoPlayer({
                        }}>
                     <div 
                       className="bg-white rounded-full h-1 transition-all duration-150"
-                      style={{ width: `${volume * 100}%` }}
+                      style={{ width: `${isMuted ? 0 : volume * 100}%` }}
                     />
                   </div>
                 </div>

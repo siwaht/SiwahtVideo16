@@ -65,12 +65,12 @@ export default function AdminDashboard() {
       .then((res) => res.json())
       .then((data) => {
         if (!data.authenticated) {
-          setLocation("/admin");
+          setLocation("/admin/login");
         }
       })
       .catch((error) => {
         console.error("Auth check failed:", error);
-        setLocation("/admin");
+        setLocation("/admin/login");
       });
   }, [setLocation]);
 
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
       });
       if (!response.ok) {
         if (response.status === 401) {
-          setLocation("/admin");
+          setLocation("/admin/login");
           throw new Error("Unauthorized");
         }
         throw new Error("Failed to fetch media");
@@ -102,7 +102,7 @@ export default function AdminDashboard() {
       return response.json();
     },
     onSuccess: () => {
-      setLocation("/admin");
+      setLocation("/admin/login");
     },
   });
 
@@ -140,7 +140,7 @@ export default function AdminDashboard() {
         credentials: "include",
       });
       if (!response.ok) {
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "Failed to delete");
       }
       return response.json();
@@ -284,7 +284,8 @@ export default function AdminDashboard() {
       interval = undefined;
       setUploadProgress(100);
 
-      const data = await response.json();
+      // Proxies can return non-JSON errors (e.g. 413 HTML pages)
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok) {
         queryClient.invalidateQueries({ queryKey: ["/api/admin/media"] });

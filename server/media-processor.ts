@@ -3,8 +3,8 @@ import path from "path";
 import fs from "fs/promises";
 import crypto from "crypto";
 
-// Ensure uploads directory exists
-const UPLOAD_DIR = path.join(process.cwd(), "client", "public", "uploads");
+// Uploaded media lives here; server/index.ts serves it at /uploads.
+export const UPLOAD_DIR = path.join(process.cwd(), "client", "public", "uploads");
 const COMPRESSED_DIR = path.join(UPLOAD_DIR, "compressed");
 const THUMBNAILS_DIR = path.join(UPLOAD_DIR, "thumbnails");
 
@@ -196,15 +196,24 @@ export class MediaProcessor {
         return;
       }
 
-      // Remove leading slash and construct full path
-      const compressedFullPath = path.join(process.cwd(), "client", "public", compressedPath);
+      // Resolve inside UPLOAD_DIR only, so a crafted path can't escape it
+      const resolveUpload = (p: string) => {
+        const full = path.resolve(UPLOAD_DIR, "." + p.replace(/^\/uploads/, ""));
+        return full.startsWith(UPLOAD_DIR + path.sep) ? full : null;
+      };
+
+      const compressedFullPath = resolveUpload(compressedPath);
+      if (!compressedFullPath) {
+        console.warn("Refusing to delete file outside uploads directory:", compressedPath);
+        return;
+      }
       await fs.unlink(compressedFullPath).catch((err) => {
         console.error("Error deleting compressed file:", err);
         // Don't throw - allow deletion to continue even if file doesn't exist
       });
       
-      if (thumbnailPath) {
-        const thumbnailFullPath = path.join(process.cwd(), "client", "public", thumbnailPath);
+      const thumbnailFullPath = thumbnailPath?.startsWith("/uploads/") ? resolveUpload(thumbnailPath) : null;
+      if (thumbnailFullPath) {
         await fs.unlink(thumbnailFullPath).catch(() => {
           // Ignore error if thumbnail doesn't exist
         });

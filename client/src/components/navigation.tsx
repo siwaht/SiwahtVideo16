@@ -10,21 +10,25 @@ export default function Navigation() {
       setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // correct state when the page loads already scrolled
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    // Prevent body scroll when mobile menu is open
-    if (isMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isMenuOpen) return;
 
-    // Cleanup on unmount
+    // Prevent body scroll while the mobile menu is open
+    document.body.style.overflow = 'hidden';
+
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleEscape);
+
     return () => {
       document.body.style.overflow = 'unset';
+      document.removeEventListener('keydown', handleEscape);
     };
   }, [isMenuOpen]);
 
@@ -41,7 +45,7 @@ export default function Navigation() {
     { id: "avatars", label: "AI Avatars" },
     { id: "voice-synthesis", label: "Voice Ads" },
     { id: "editing", label: "Video Editing" },
-    { id: "podcast", label: "Podcasts" },
+    { id: "podcast", label: "Interactive Avatars" },
   ];
 
   return (
@@ -59,7 +63,12 @@ export default function Navigation() {
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
                 aria-label="Siwaht - Go to top">
             <img 
               src="/logo.png" 
@@ -69,9 +78,10 @@ export default function Navigation() {
               width="48"
               height="48"
             />
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold gradient-text">
+            {/* Not an h1: the hero headline is the page's only h1 */}
+            <span className="block text-xl sm:text-2xl lg:text-3xl font-bold leading-tight gradient-text">
               Siwaht
-            </h1>
+            </span>
           </div>
           
           {/* Desktop Navigation */}

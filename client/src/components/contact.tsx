@@ -94,7 +94,7 @@ export default function Contact() {
             <span className="gradient-text">Start Your Transformation</span>
           </h2>
           <p className="text-xl xs:text-2xl lg:text-3xl text-slate-600 max-w-5xl mx-auto leading-relaxed px-2 font-light">
-            Ready to deploy the next generation of AI content? Discuss your vision with our solution architects today.
+            Tell us what you want to make. We'll reply within 24 hours with ideas, a timeline, and a quote.
           </p>
         </header>
 
@@ -128,7 +128,10 @@ export default function Contact() {
                   <XCircle className="h-6 w-6 text-red-600 mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-red-900 text-lg">Something went wrong</p>
-                    <p className="text-red-700 mt-1">We couldn't send your message. Please try again or contact us directly.</p>
+                    <p className="text-red-700 mt-1">
+                      We couldn't send your message. Please try again or email us at{" "}
+                      <a href="mailto:cc@siwaht.com" className="font-medium underline underline-offset-2 hover:text-red-900">cc@siwaht.com</a>.
+                    </p>
                     <button
                       type="button"
                       onClick={() => setFormStatus("idle")}

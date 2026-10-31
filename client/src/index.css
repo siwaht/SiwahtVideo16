@@ -63,6 +63,17 @@
     overflow-x: hidden;
   }
 
+  /* Keep section headings clear of the fixed navigation bar (h-16 / lg:h-20) */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+  }
+
   /* Performance optimizations */
   img, video, iframe {
     content-visibility: auto;

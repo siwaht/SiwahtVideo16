@@ -56,10 +56,10 @@ export default function PrivacyPolicy({ isOpen, onClose }: PrivacyPolicyProps) {
             protect your data and creative assets.
           </p>
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <p className="text-blue-800 font-medium">Last Updated: January 2025</p>
+            <p className="text-blue-800 font-medium">Last Updated: October 2026</p>
             <p className="text-blue-700 text-sm mt-1">
-              This policy applies to all Siwaht services including AI video creation, avatar generation, voice synthesis, 
-              video editing, and podcast production.
+              This policy applies to all Siwaht services including AI video ads, avatar creation, interactive AI avatars, 
+              voice ads and dubbing, and video editing.
             </p>
           </div>
         </div>
@@ -85,7 +85,7 @@ export default function PrivacyPolicy({ isOpen, onClose }: PrivacyPolicyProps) {
               <li>• Text prompts and scripts for AI video generation</li>
               <li>• Voice recordings for synthesis and avatar creation</li>
               <li>• Images and videos uploaded for editing or avatar training</li>
-              <li>• Audio files for podcast production and voice cloning</li>
+              <li>• Audio files for voice ads, dubbing, and voice cloning</li>
               <li>• Project settings, preferences, and custom configurations</li>
             </ul>
           </div>
@@ -151,7 +151,7 @@ export default function PrivacyPolicy({ isOpen, onClose }: PrivacyPolicyProps) {
               <li>• Videos generated from your prompts and inputs</li>
               <li>• AI avatars created from your images or specifications</li>
               <li>• Voice synthesis and audio content based on your recordings</li>
-              <li>• Edited videos and podcast productions</li>
+              <li>• Edited videos and interactive avatar content</li>
             </ul>
           </div>
           
@@ -261,7 +261,8 @@ export default function PrivacyPolicy({ isOpen, onClose }: PrivacyPolicyProps) {
             <h4 className="font-semibold text-slate-900 mb-3">Contact Us</h4>
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
               <p className="text-slate-700 mb-2">
-                <strong>Data Protection Officer:</strong> privacy@siwahtai.com
+                <strong>Privacy contact:</strong>{" "}
+                <a href="mailto:cc@siwaht.com" className="text-blue-600 hover:text-blue-700">cc@siwaht.com</a>
               </p>
               <p className="text-slate-700 mb-2">
                 <strong>Response Time:</strong> 30 days maximum (typically within 5 business days)

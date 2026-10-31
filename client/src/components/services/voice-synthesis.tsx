@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Mic, Languages, Volume2, Download } from "lucide-react";
+import { Mic, Languages, Volume2, Wand2 } from "lucide-react";
 import { MediaPlayer } from "@/components/ui/media-player";
 import { FeatureList } from "@/components/ui/feature-card";
 import { StatGrid } from "@/components/ui/stat-card";
@@ -10,7 +10,7 @@ const features = [
   { icon: Languages, iconColor: "text-blue-600", bgColor: "bg-blue-100", title: "Dubbing & Translation", description: "We dub your content into 29+ languages while preserving voice and emotion." },
   { icon: Mic, iconColor: "text-emerald-600", bgColor: "bg-emerald-100", title: "Voice Isolation", description: "Our team delivers crystal clear audio extraction from noisy backgrounds." },
   { icon: Volume2, iconColor: "text-purple-600", bgColor: "bg-purple-100", title: "Custom Sound Effects", description: "We create custom SFX tailored to your project's needs." },
-  { icon: Download, iconColor: "text-orange-600", bgColor: "bg-orange-100", title: "Voice Transformation", description: "We transform vocals into any character or style you need." }
+  { icon: Wand2, iconColor: "text-orange-600", bgColor: "bg-orange-100", title: "Voice Transformation", description: "We transform vocals into any character or style you need." }
 ];
 
 const stats = [
@@ -25,14 +25,16 @@ const fallbackAudioSamples = [
     id: 1, 
     name: "English Voice Ad", 
     language: "English",
+    lang: "en",
     tags: ["professional", "native", "adult"],
     description: "Professional English voice ad showcasing premium brand messaging and clear articulation for global markets.",
     embedUrl: "https://play.gumlet.io/embed/6960bbeeac93fe08565d3c65?autoplay=false&preload=true"
   },
   { 
     id: 2, 
-    name: "العربية إعلان صوتي", 
+    name: "إعلان صوتي بالعربية", 
     language: "العربية",
+    lang: "ar",
     tags: ["احترافي", "أصلي", "بالغ"],
     description: "إعلان صوتي عربي احترافي يعرض رسائل العلامة التجارية المتميزة والنطق الواضح للأسواق العالمية.",
     embedUrl: "https://play.gumlet.io/embed/6960bbee195f98d9e15ec9d2?autoplay=false&preload=true"
@@ -83,7 +85,7 @@ export default function VoiceSynthesis() {
                 ) : (
                   <div className="space-y-4">
                     {fallbackAudioSamples.map(sample => (
-                      <div key={sample.id} className="bg-white rounded-xl p-4 border border-emerald-100 shadow-sm">
+                      <div key={sample.id} lang={sample.lang} dir="auto" className="bg-white rounded-xl p-4 border border-emerald-100 shadow-sm">
                         <div className="flex items-start justify-between mb-2">
                           <div>
                             <h5 className="font-semibold text-slate-900 text-base">{sample.name}</h5>

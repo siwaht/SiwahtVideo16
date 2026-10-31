@@ -3,7 +3,8 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import {
   insertContactSubmissionSchema,
-  updateMediaSchema
+  updateMediaSchema,
+  mediaCategories
 } from "@shared/schema";
 import { z } from "zod";
 import { adminLogin, adminLogout, requireAuth, checkAuth } from "./middleware/auth";
@@ -198,7 +199,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (allowedTypes.includes(file.mimetype)) {
         cb(null, true);
       } else {
-        cb(new Error('Invalid file type. Only video and audio files are allowed.'));
+        const err = new Error('Invalid file type. Only video and audio files are allowed.') as Error & { status?: number };
+        err.status = 400;
+        cb(err);
       }
     }
   });
@@ -250,6 +253,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Clean up temp file
         if (tempPath) await fs.unlink(tempPath).catch(console.error);
         return res.status(400).json({ error: "Title and category are required" });
+      }
+
+      if (!(mediaCategories as readonly string[]).includes(category)) {
+        if (tempPath) await fs.unlink(tempPath).catch(console.error);
+        return res.status(400).json({ error: "Invalid category" });
+      }
+
+      if (isExternalLink) {
+        let parsedUrl: URL | null = null;
+        try {
+          parsedUrl = new URL(url);
+        } catch {
+          // handled below
+        }
+        if (!parsedUrl || !["http:", "https:"].includes(parsedUrl.protocol)) {
+          return res.status(400).json({ error: "Please provide a valid http(s) URL" });
+        }
       }
 
       // Parse audio metadata if provided

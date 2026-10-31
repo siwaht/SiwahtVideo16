@@ -80,7 +80,7 @@ export default function Footer() {
                     data-testid="footer-voice"
                   >
                     <span className="w-1 h-1 bg-primary rounded-full group-hover:bg-white transition-colors"></span>
-                    Voice Synthesis
+                    Voice Ads
                   </button>
                 </li>
                 <li>
@@ -100,7 +100,7 @@ export default function Footer() {
                     data-testid="footer-podcasts"
                   >
                     <span className="w-1 h-1 bg-primary rounded-full group-hover:bg-white transition-colors"></span>
-                    Podcast Production
+                    Interactive AI Avatars
                   </button>
                 </li>
               </ul>
@@ -183,8 +183,9 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="border-t border-slate-800 mt-16 pt-8">
           <div className="flex justify-center items-center">
-            <div className="text-slate-500 text-sm">
-              © {currentYear} Siwaht. All rights reserved.
+            <div className="text-slate-500 text-sm text-center">
+              © {currentYear} Siwaht. All rights reserved. ·{" "}
+              <a href="mailto:cc@siwaht.com" className="hover:text-white transition-colors">cc@siwaht.com</a>
             </div>
           </div>
         </div>

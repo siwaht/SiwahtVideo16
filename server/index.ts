@@ -2,6 +2,8 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import path from "path";
+import multer from "multer";
+import { UPLOAD_DIR } from "./media-processor";
 
 import cookieParser from "cookie-parser";
 
@@ -25,9 +27,8 @@ app.use("/videos", express.static(videosPath, {
   }
 }));
 
-// Serve static uploaded media files
-const uploadsPath = path.resolve(import.meta.dirname, "..", "public", "uploads");
-app.use("/uploads", express.static(uploadsPath));
+// Serve uploaded media from the same directory the media processor writes to
+app.use("/uploads", express.static(UPLOAD_DIR));
 
 // Serve static audio files
 const audioPath = path.resolve(import.meta.dirname, "..", "public", "audio");
@@ -79,12 +80,18 @@ app.use((req, res, next) => {
 
 const server = await registerRoutes(app);
 
-app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
-  const status = err.status || err.statusCode || 500;
+app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
+  let status = err.status || err.statusCode || 500;
+  if (err instanceof multer.MulterError) {
+    status = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+  }
   const message = err.message || "Internal Server Error";
 
-  res.status(status).json({ message });
-  throw err;
+  if (status >= 500) console.error(err);
+  if (res.headersSent) return next(err);
+
+  // `error` is what the admin dashboard reads; `message` kept for other callers
+  res.status(status).json({ error: message, message });
 });
 
 // importantly only setup vite in development and after

@@ -54,7 +54,7 @@ Business model: Professional AI agency providing custom video, avatar, and audio
 - **Media Management**: A JSON-based configuration system (`public/media-config.json`) allows for centralized management and dynamic loading of media assets. All media is web-optimized (H.264 for video, MP3 for audio) with automated conversion scripts and stored in `/optimized/` directories.
 
 ## Authentication and Authorization
-- **Current State**: No authentication or authorization system is currently implemented as the focus is on public-facing content.
+- **Admin area**: `/admin/login` signs in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` and issues a 24h JWT in an HTTP-only cookie signed with `JWT_SECRET`. All `/api/admin/media*` endpoints require it. If the three env vars are not set, admin login is disabled (returns 503).
 
 ## API Structure
 - **Contact Form**: POST `/api/contact` for form submissions with Zod validation.

@@ -1,34 +1,63 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 
-// Admin authentication middleware
-const ADMIN_USER = "cc@siwaht.com";
-const ADMIN_PASS = "Hola173!";
-const JWT_SECRET = "siwaht_secure_admin_session_key_2024";
+// Admin credentials and the JWT signing secret come from the environment.
+// See .env.example: ADMIN_USERNAME, ADMIN_PASSWORD, JWT_SECRET.
+const COOKIE_NAME = "adminToken";
+const SESSION_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-interface AuthRequest extends Request {
-  admin?: { username: string };
+function getAuthConfig() {
+  const username = process.env.ADMIN_USERNAME;
+  const password = process.env.ADMIN_PASSWORD;
+  const secret = process.env.JWT_SECRET;
+  if (!username || !password || !secret) return null;
+  return { username, password, secret };
+}
+
+// Constant-time string comparison (hashing first makes lengths equal).
+function safeEqual(a: string, b: string): boolean {
+  const ha = crypto.createHash("sha256").update(a).digest();
+  const hb = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+function isAuthenticated(req: Request): boolean {
+  const config = getAuthConfig();
+  const token = req.cookies?.[COOKIE_NAME];
+  if (!config || !token) return false;
+  try {
+    jwt.verify(token, config.secret);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // Login handler
 export const adminLogin = async (req: Request, res: Response) => {
-  const { username, password } = req.body;
+  const config = getAuthConfig();
+  if (!config) {
+    return res.status(503).json({
+      success: false,
+      message: "Admin login is not configured. Set ADMIN_USERNAME, ADMIN_PASSWORD and JWT_SECRET.",
+    });
+  }
 
-  // Check credentials
-  if (username === ADMIN_USER && password === ADMIN_PASS) {
-    // Create JWT token
-    const token = jwt.sign(
-      { username },
-      JWT_SECRET,
-      { expiresIn: "24h" }
-    );
+  const { username, password } = req.body ?? {};
+  if (
+    typeof username === "string" &&
+    typeof password === "string" &&
+    safeEqual(username, config.username) &&
+    safeEqual(password, config.password)
+  ) {
+    const token = jwt.sign({ username }, config.secret, { expiresIn: "24h" });
 
-    // Set HTTP-only cookie
-    res.cookie("adminToken", token, {
+    res.cookie(COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "strict",
-      maxAge: 24 * 60 * 60 * 1000 // 24 hours
+      maxAge: SESSION_MS,
     });
 
     return res.json({ success: true, message: "Login successful" });
@@ -38,23 +67,24 @@ export const adminLogin = async (req: Request, res: Response) => {
 };
 
 // Logout handler
-export const adminLogout = async (req: Request, res: Response) => {
-  res.clearCookie("adminToken");
+export const adminLogout = async (_req: Request, res: Response) => {
+  res.clearCookie(COOKIE_NAME, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+  });
   return res.json({ success: true, message: "Logout successful" });
 };
 
-// Authentication middleware
-export const requireAuth = async (
-  req: AuthRequest,
-  res: Response,
-  next: NextFunction
-) => {
-  // Direct access enabled
+// Authentication middleware for protected admin endpoints
+export const requireAuth = (req: Request, res: Response, next: NextFunction) => {
+  if (!isAuthenticated(req)) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
   next();
 };
 
 // Check auth status
 export const checkAuth = async (req: Request, res: Response) => {
-  // Always authenticated for direct access
-  return res.json({ authenticated: true });
+  return res.json({ authenticated: isAuthenticated(req) });
 };
