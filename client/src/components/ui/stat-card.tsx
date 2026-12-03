@@ -11,8 +11,8 @@ interface StatCardProps {
 export function StatCard({ stat }: StatCardProps) {
   return (
     <div className="glass-card p-2 sm:p-3 text-center">
-      <div className="text-xs font-medium text-slate-600 mb-1">{stat.label}</div>
-      <div className={`text-sm font-bold ${stat.color}`}>{stat.value}</div>
+      <div className="text-[11px] sm:text-xs font-medium text-slate-600 mb-1">{stat.label}</div>
+      <div className={`text-sm sm:text-base font-bold tabular-nums ${stat.color}`}>{stat.value}</div>
     </div>
   );
 }

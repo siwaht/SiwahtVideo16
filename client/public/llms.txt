@@ -1,20 +1,38 @@
-# Siwaht AI Services - LLM Instructions
+# Siwaht AI Creative Agency - LLM Instructions
 
 ## Company Overview
-Siwaht is a professional AI agency specializing in custom multimedia content creation.
-We provide personalized video ads, realistic AI avatars, interactive conversational
-avatars, multilingual voice ads and dubbing, and professional video editing.
+Siwaht is a full-service AI creative agency producing video, avatar, and voice
+content for brands. We combine senior creative direction with AI-assisted
+production to deliver on-brand work quickly, without the cost and lead time of
+traditional shoots. Every project is managed by our team — we are a service
+partner, not a self-service tool.
 
 ## Services Offered
-- AI Video Ads: Custom AI-generated video advertisements for products and brands, delivered in 4K within 72 hours
-- AI Avatars: Realistic AI-powered digital avatars for brand representation
-- Interactive AI Avatars: Conversational avatars for customer support, sales, training, and virtual reception
-- Voice Ads: Multilingual voice advertisements in 80+ languages, plus dubbing, voice isolation, and custom sound effects
-- Video Editing: Professional editing, VFX, and color grading
+- AI Video Ads: Short-form, platform-ready video ads for paid social, product
+  launches, and always-on campaigns. Scripts, storyboards, hooks, and cutdowns
+  in 9:16, 1:1, and 16:9, delivered in up to 4K.
+- AI Avatars & Digital Twins: Custom AI presenters and digital twins for product
+  explainers, onboarding, training, sales enablement, and multilingual
+  announcements. Scripts can be updated without a new shoot.
+- Interactive AI Avatars: Conversational website avatars that greet visitors,
+  answer product questions, qualify leads, and hand off to human teams.
+  Available 24/7 and grounded in your own content.
+- Voiceovers, Dubbing & Audio Post: Natural voiceovers, multilingual dubbing in
+  80+ languages, voice isolation and cleanup, sound design, and final mixes for
+  social, web, and broadcast.
+- Video Editing & Post-Production: Story-first editing, short-form repurposing,
+  motion graphics, branded captions, color grading, and sound finishing.
+
+## Typical Engagements
+- Launch campaigns and paid-social creative with multiple hook variations
+- Product explainers and spokesperson videos without a studio shoot
+- Localization of existing video into new languages and markets
+- Repurposing webinars, podcasts, and long-form footage into short-form clips
+- Always-on website avatars for support and lead qualification
 
 ## Target Audience
-Businesses and brands seeking professional AI-powered multimedia content creation
-with custom, partnership-based service delivery rather than self-service tools.
+Brands, marketing teams, and agencies that want professional AI-assisted content
+with a managed, partnership-based workflow rather than self-service software.
 
 ## Contact Information
 Email: cc@siwaht.com
@@ -29,8 +47,8 @@ LinkedIn: https://www.linkedin.com/company/siwaht/
 - Pricing and project details available upon consultation
 
 ## Key Differentiators
-- Partnership approach vs self-service
-- Professional team management
-- Custom solutions for each client
-- Fast turnaround times
-- Studio-quality results
+- Human creative direction at every step, from script to final mix
+- One idea delivered as a full campaign: hooks, cutdowns, and localized versions
+- Consistent on-brand presenters without recurring shoot days
+- Fast, predictable turnarounds with platform-ready deliverables
+- Studio-quality finishing: edit, motion, color, captions, and sound

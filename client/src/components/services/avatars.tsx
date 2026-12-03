@@ -5,16 +5,16 @@ import { StatGrid } from "@/components/ui/stat-card";
 import { scrollToContact } from "@/utils/scroll";
 
 const features = [
-  { icon: User, iconColor: "text-blue-600", bgColor: "bg-blue-100", title: "Photorealistic Quality", description: "We create avatars with micro-gestures and subtle expressions captured with unprecedented fidelity." },
-  { icon: Sparkles, iconColor: "text-purple-600", bgColor: "bg-purple-100", title: "Brand Alignment", description: "Our team designs custom avatars that embody your brand's voice, tone, and values." },
-  { icon: Settings, iconColor: "text-emerald-600", bgColor: "bg-emerald-100", title: "Full Customization", description: "We offer complete control over age, ethnicity, wardrobe style, and facial details." },
-  { icon: Download, iconColor: "text-orange-600", bgColor: "bg-orange-100", title: "Multi-Platform Delivery", description: "We deliver assets ready for web, mobile, VR, and AR platforms." }
+  { icon: User, iconColor: "text-blue-600", bgColor: "bg-blue-100", title: "Your Digital Twin", description: "We create a presenter based on you or a licensed spokesperson, with natural expression and accurate lip-sync." },
+  { icon: Sparkles, iconColor: "text-purple-600", bgColor: "bg-purple-100", title: "On-Brand, Every Time", description: "Wardrobe, backdrop, tone, and framing stay consistent across every video, market, and campaign." },
+  { icon: Settings, iconColor: "text-emerald-600", bgColor: "bg-emerald-100", title: "Update Scripts, Not Shoots", description: "Change a price, feature, or CTA by editing the script — no new studio day required." },
+  { icon: Download, iconColor: "text-orange-600", bgColor: "bg-orange-100", title: "Built for Business", description: "Product explainers, onboarding, training, sales enablement, and multilingual announcements." }
 ];
 
 const stats = [
   { label: "Quality", value: "4K", color: "text-blue-600" },
-  { label: "Expressions", value: "50+", color: "text-cyan-600" },
-  { label: "Styles", value: "500+", color: "text-emerald-600" }
+  { label: "Languages", value: "80+", color: "text-cyan-600" },
+  { label: "Re-shoots", value: "Zero", color: "text-emerald-600" }
 ];
 
 export default function Avatars() {
@@ -23,10 +23,10 @@ export default function Avatars() {
       <div className="container-custom">
         <header className="text-center mb-8 sm:mb-12 lg:mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 sm:mb-6">
-            <span className="gradient-text">Hyper-Realistic Avatars</span>
+            <span className="gradient-text">AI Avatars &amp; Digital Twins</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-3xl mx-auto">
-            We craft digital humans so lifelike they bypass the uncanny valley.
+            Put a consistent, on-brand presenter in front of your audience — without cameras, call times, or re-shoots every time the script changes.
           </p>
         </header>
 
@@ -35,7 +35,7 @@ export default function Avatars() {
             <FeatureList features={features} />
             <div className="pt-4 sm:pt-6">
               <button onClick={scrollToContact} className="btn-secondary w-full sm:w-auto">
-                Order Custom Avatars
+                Order a Custom Avatar
               </button>
             </div>
           </div>

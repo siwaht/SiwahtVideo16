@@ -9,16 +9,16 @@ import type { DemoVideo } from "@shared/schema";
 const FALLBACK_VIDEO = "https://gumlet.tv/watch/694d0e18f1ad267a06552696";
 
 const features = [
-  { icon: Play, iconColor: "text-blue-600", bgColor: "bg-blue-100", title: "Custom Video Production", description: "We craft bespoke video campaigns engineered for maximum engagement using cutting-edge AI technology." },
-  { icon: Target, iconColor: "text-green-600", bgColor: "bg-green-100", title: "Audience-Focused Strategy", description: "Our team creates data-driven creative variations tailored to your audience segments for higher ROAS." },
-  { icon: Zap, iconColor: "text-yellow-600", bgColor: "bg-yellow-100", title: "Rapid Turnaround", description: "We deliver from storyboard to final render in 72 hours. Capture market trends while they're still trending." },
-  { icon: Sparkles, iconColor: "text-purple-600", bgColor: "bg-purple-100", title: "Cinematic Excellence", description: "Our productions feature 4K resolution, professional color grading, and seamless transitions." }
+  { icon: Play, iconColor: "text-blue-600", bgColor: "bg-blue-100", title: "Hooks, Scripts & Storyboards", description: "We shape the angle, write the script, and storyboard the key frames before a single second is rendered." },
+  { icon: Target, iconColor: "text-green-600", bgColor: "bg-green-100", title: "Made for Every Placement", description: "One idea, delivered as 9:16, 1:1, and 16:9 cutdowns with captions, safe zones, and platform-ready exports." },
+  { icon: Zap, iconColor: "text-yellow-600", bgColor: "bg-yellow-100", title: "Creative Variations at Scale", description: "Multiple hooks, presenters, and CTAs so your media buyer can test what actually performs." },
+  { icon: Sparkles, iconColor: "text-purple-600", bgColor: "bg-purple-100", title: "Polished in Post", description: "Clean edits, sound design, color, and motion graphics — every asset leaves the studio broadcast-ready." }
 ];
 
 const stats = [
-  { label: "Duration", value: "08-10s", color: "text-blue-600" },
-  { label: "Quality", value: "4K", color: "text-green-600" },
-  { label: "Delivery", value: "72 Hours", color: "text-cyan-600" }
+  { label: "Delivery", value: "72 Hours", color: "text-blue-600" },
+  { label: "Master", value: "4K", color: "text-green-600" },
+  { label: "Cutdowns", value: "3 Formats", color: "text-cyan-600" }
 ];
 
 export default function VideoAds() {
@@ -36,10 +36,10 @@ export default function VideoAds() {
       <div className="container-custom">
         <header className="text-center mb-8 sm:mb-12 lg:mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-slate-900 mb-4 sm:mb-6">
-            <span className="gradient-text">Cinematic AI Video Ads</span>
+            <span className="gradient-text">AI Video Ads Built to Convert</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-3xl mx-auto">
-            We create scroll-stopping, broadcast-quality video advertisements that drive results.
+            From thumb-stopping hooks to full campaign rollouts, we produce on-brand video ads for paid social, product launches, and always-on content.
           </p>
         </header>
 
@@ -57,7 +57,7 @@ export default function VideoAds() {
           <div className="order-2">
             <FeatureList features={features} />
             <div className="pt-4 sm:pt-6">
-              <button onClick={scrollToContact} className="btn-primary w-full sm:w-auto">Start Your Project</button>
+              <button onClick={scrollToContact} className="btn-primary w-full sm:w-auto">Plan Your Video Ad</button>
             </div>
           </div>
         </div>

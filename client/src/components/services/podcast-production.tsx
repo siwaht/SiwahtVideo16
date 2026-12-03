@@ -11,36 +11,36 @@ export default function InteractiveAIAvatars() {
       iconColor: "text-primary",
       bgColor: "bg-primary/10",
       title: "Real-Time Conversation",
-      description: "We build AI avatars that hold natural, fluid conversations, understanding context and responding intelligently."
+      description: "Natural speech, lip-sync, and turn-taking that feels like talking to a helpful member of your team."
     },
     {
       icon: Globe,
       iconColor: "text-secondary",
       bgColor: "bg-secondary/10",
-      title: "Multi-Language Support",
-      description: "Our avatars communicate seamlessly in 50+ languages with native-level fluency and cultural awareness."
+      title: "50+ Languages",
+      description: "Welcome visitors in their language and switch automatically — no separate bots or scripts to maintain."
     },
     {
       icon: Brain,
       iconColor: "text-accent",
       bgColor: "bg-accent/10",
-      title: "Emotion Recognition",
-      description: "We integrate advanced AI that detects and responds to emotional cues for more empathetic interactions."
+      title: "Trained on Your Business",
+      description: "We ground each avatar in your website, docs, and FAQs so answers stay accurate, useful, and on-message."
     },
     {
       icon: Clock,
       iconColor: "text-purple-600",
       bgColor: "bg-purple-100",
-      title: "24/7 Availability",
-      description: "Our avatars are always-on, ready to engage customers, answer questions, and provide support around the clock."
+      title: "Always On, Human When It Matters",
+      description: "Handle routine questions 24/7 and route high-intent conversations straight to a real person."
     }
   ];
 
   const useCases = [
+    "Website Concierge",
+    "Lead Qualification",
     "Customer Support",
-    "Sales & Marketing", 
-    "Training & Education",
-    "Virtual Reception"
+    "Training & Onboarding"
   ];
 
   // Fallback demo video URL
@@ -61,7 +61,7 @@ export default function InteractiveAIAvatars() {
             <span className="gradient-text">Interactive AI Avatars</span>
           </h2>
           <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
-            We create lifelike AI avatars that converse naturally, understand emotions, and deliver personalized experiences 24/7 for your business.
+            We create lifelike AI avatars that greet visitors, answer product questions, qualify leads, and hand off to your team — in any language, around the clock.
           </p>
         </header>
 
@@ -89,8 +89,8 @@ export default function InteractiveAIAvatars() {
 
               <StatGrid stats={[
                 { label: "Languages", value: "50+", color: "text-purple-600" },
-                { label: "Response", value: "< 1s", color: "text-green-600" },
-                { label: "Uptime", value: "99.9%", color: "text-blue-600" }
+                { label: "Availability", value: "24/7", color: "text-green-600" },
+                { label: "Handoff", value: "To Humans", color: "text-blue-600" }
               ]} />
             </div>
           </aside>

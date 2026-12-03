@@ -47,16 +47,16 @@ export default function PrivacyPolicy({ isOpen, onClose }: PrivacyPolicyProps) {
         <div className="space-y-4">
           <p className="text-slate-600 leading-relaxed">
             At Siwaht, we are committed to protecting your privacy and ensuring the security of your personal information. 
-            This Privacy Policy explains how we collect, use, and protect your data when you use our AI-powered video, 
+            This Privacy Policy explains how we collect, use, and protect your data when you use our AI-powered video,
             audio, and advertising creation services.
           </p>
           <p className="text-slate-600 leading-relaxed">
-            We understand that when you create content with our AI tools, you're sharing creative ideas and potentially 
-            sensitive information. We take this responsibility seriously and have implemented comprehensive measures to 
+            We understand that when we create content for you, you're sharing creative ideas and potentially
+            sensitive information. We take this responsibility seriously and have implemented comprehensive measures to
             protect your data and creative assets.
           </p>
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <p className="text-blue-800 font-medium">Last Updated: October 2026</p>
+            <p className="text-blue-800 font-medium">Last Updated: December 2026</p>
             <p className="text-blue-700 text-sm mt-1">
               This policy applies to all Siwaht services including AI video ads, avatar creation, interactive AI avatars, 
               voice ads and dubbing, and video editing.
@@ -145,7 +145,7 @@ export default function PrivacyPolicy({ isOpen, onClose }: PrivacyPolicyProps) {
           <div>
             <h4 className="font-semibold text-slate-900 mb-3">Content Ownership</h4>
             <p className="text-slate-600 leading-relaxed mb-4">
-              You retain full ownership of all content you create using our AI services. This includes:
+              You retain full ownership of all final content we create for you. This includes:
             </p>
             <ul className="space-y-2 text-slate-600">
               <li>• Videos generated from your prompts and inputs</li>

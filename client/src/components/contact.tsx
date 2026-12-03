@@ -91,10 +91,10 @@ export default function Contact() {
             id="contact-heading"
             className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 mb-6 xs:mb-8 text-shadow"
           >
-            <span className="gradient-text">Start Your Transformation</span>
+            <span className="gradient-text">Let's Make Something Worth Watching</span>
           </h2>
           <p className="text-xl xs:text-2xl lg:text-3xl text-slate-600 max-w-5xl mx-auto leading-relaxed px-2 font-light">
-            Tell us what you want to make. We'll reply within 24 hours with ideas, a timeline, and a quote.
+            Tell us what you're launching, where it will run, and when you need it. We'll reply within 24 hours with a recommended approach, timeline, and quote.
           </p>
         </header>
 
@@ -102,7 +102,8 @@ export default function Contact() {
           {/* Contact Form */}
           <div>
             <div className="bg-white rounded-2xl shadow-xl p-6 xs:p-8">
-              <h3 className="text-xl xs:text-2xl font-semibold text-slate-900 mb-6">Start Your Project</h3>
+              <h3 className="text-xl xs:text-2xl font-semibold text-slate-900 mb-2">Tell Us About Your Project</h3>
+              <p className="text-slate-600 text-sm mb-6">A few details are enough — we'll bring the ideas and a clear next step.</p>
 
               {/* Inline success banner */}
               {formStatus === "success" && (
@@ -220,7 +221,7 @@ export default function Contact() {
                         <FormLabel className="text-slate-700">Message *</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="Tell us about your project, goals, and timeline..."
+                            placeholder="What are you making? Include your goal, channels, deliverables, and deadline..."
                             className="min-h-[120px] resize-none text-base touch-manipulation"
                             {...field}
                             autoCapitalize="sentences"
