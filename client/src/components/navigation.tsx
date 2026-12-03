@@ -41,9 +41,9 @@ export default function Navigation() {
   };
 
   const navigationItems = [
-    { id: "video-ads", label: "Video Ads" },
+    { id: "video-ads", label: "AI Video Ads" },
     { id: "avatars", label: "AI Avatars" },
-    { id: "voice-synthesis", label: "Voice Ads" },
+    { id: "voice-synthesis", label: "Voice & Dubbing" },
     { id: "editing", label: "Video Editing" },
     { id: "podcast", label: "Interactive Avatars" },
   ];

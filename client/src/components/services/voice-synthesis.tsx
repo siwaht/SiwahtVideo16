@@ -7,15 +7,15 @@ import { scrollToContact } from "@/utils/scroll";
 import type { VoiceSample } from "@shared/schema";
 
 const features = [
-  { icon: Languages, iconColor: "text-blue-600", bgColor: "bg-blue-100", title: "Dubbing & Translation", description: "We dub your content into 29+ languages while preserving voice and emotion." },
-  { icon: Mic, iconColor: "text-emerald-600", bgColor: "bg-emerald-100", title: "Voice Isolation", description: "Our team delivers crystal clear audio extraction from noisy backgrounds." },
-  { icon: Volume2, iconColor: "text-purple-600", bgColor: "bg-purple-100", title: "Custom Sound Effects", description: "We create custom SFX tailored to your project's needs." },
-  { icon: Wand2, iconColor: "text-orange-600", bgColor: "bg-orange-100", title: "Voice Transformation", description: "We transform vocals into any character or style you need." }
+  { icon: Languages, iconColor: "text-blue-600", bgColor: "bg-blue-100", title: "Multilingual Dubbing", description: "Localize your videos into 80+ languages while keeping the original speaker's tone, emotion, and timing." },
+  { icon: Mic, iconColor: "text-emerald-600", bgColor: "bg-emerald-100", title: "Voice Isolation & Cleanup", description: "We remove noise, room echo, and distractions so dialogue sounds like it was recorded in a treated studio." },
+  { icon: Volume2, iconColor: "text-purple-600", bgColor: "bg-purple-100", title: "Custom Voice & SFX", description: "Brand-safe voiceovers plus tailored sound design, transitions, and effects for a finished mix." },
+  { icon: Wand2, iconColor: "text-orange-600", bgColor: "bg-orange-100", title: "Human Voice Direction", description: "Pacing, emphasis, and pronunciation tuned by a human director — not just a default AI read." }
 ];
 
 const stats = [
   { label: "Languages", value: "80+", color: "text-emerald-600" },
-  { label: "Voices", value: "1000+", color: "text-teal-600" },
+  { label: "Voice Library", value: "1000+", color: "text-teal-600" },
   { label: "Quality", value: "Studio", color: "text-blue-600" }
 ];
 
@@ -56,10 +56,10 @@ export default function VoiceSynthesis() {
       <div className="container-custom">
         <header className="text-center mb-8 sm:mb-12 lg:mb-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 sm:mb-6">
-            <span className="gradient-text">Professional Voice Services</span>
+            <span className="gradient-text">Voiceovers, Dubbing &amp; Audio Post</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-3xl mx-auto">
-            We deliver studio-grade audio post-production: Dubbing, Voice Isolation, and Custom SFX.
+            From a single English master to a full multilingual campaign — natural reads, clean dialogue, and mixes that are ready for every channel.
           </p>
         </header>
 
@@ -124,7 +124,7 @@ export default function VoiceSynthesis() {
           <div className="order-2">
             <FeatureList features={features} />
             <div className="pt-4 sm:pt-6">
-              <button onClick={scrollToContact} className="btn-secondary w-full sm:w-auto">Order Voice Services</button>
+              <button onClick={scrollToContact} className="btn-secondary w-full sm:w-auto">Localize Your Content</button>
             </div>
           </div>
         </div>

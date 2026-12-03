@@ -40,10 +40,13 @@ export default function Footer() {
                   Siwaht
                 </h2>
                 <p className="text-slate-400 text-sm">
-                  Defining Digital Presence
+                  AI Video, Avatars &amp; Voice for Brands
                 </p>
               </div>
             </div>
+            <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
+              Full-service AI content production — from first script to final cut, localized for every market.
+            </p>
 
 
           </div>
@@ -70,7 +73,7 @@ export default function Footer() {
                     data-testid="footer-avatars"
                   >
                     <span className="w-1 h-1 bg-accent rounded-full group-hover:bg-white transition-colors"></span>
-                    Realistic Avatars
+                    AI Avatars &amp; Digital Twins
                   </button>
                 </li>
                 <li>
@@ -80,7 +83,7 @@ export default function Footer() {
                     data-testid="footer-voice"
                   >
                     <span className="w-1 h-1 bg-primary rounded-full group-hover:bg-white transition-colors"></span>
-                    Voice Ads
+                    Voice &amp; Dubbing
                   </button>
                 </li>
                 <li>
